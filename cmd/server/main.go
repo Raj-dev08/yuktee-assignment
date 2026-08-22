@@ -44,6 +44,10 @@ func main() {
 		redisLock,
 	)
 
+	notifyController := services.NewNotifyController(
+		db,
+	)
+
 	mux := http.NewServeMux()
 
 	mux.HandleFunc(
@@ -54,6 +58,11 @@ func main() {
 	mux.HandleFunc(
 		"POST /leads/{id}/release",
 		leadController.Release,
+	)
+
+	mux.HandleFunc(
+		"POST /leads/{id}/notify",
+		notifyController.Notify,
 	)
 
 	addr := ":" + cfg.Port
